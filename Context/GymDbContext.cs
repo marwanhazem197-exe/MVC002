@@ -14,10 +14,10 @@ namespace MVC002.Context
         {
             optionsBuilder.UseSqlServer("Server = .; Database = Gym; Trusted_Connection = True ; TrustServerCertificate = True");
         }
-        DbSet<Member> Members { get; set; }
-        DbSet<Trainer> Trainers { get; set; }
-        DbSet<Session> Sessions { get; set; }
-        DbSet<Plan> Plans { get; set; } 
-        DbSet<MemberPlan> MemberPlans { get; set; }
+        public DbSet<Member> Members { get; set; }
+        public DbSet<Trainer> Trainers { get; set; }
+        public DbSet<Session> Sessions { get; set; }
+        public DbSet<Plan> Plans { get; set; } 
+        public DbSet<MemberPlan> MemberPlans { get; set; }
     }
 }
