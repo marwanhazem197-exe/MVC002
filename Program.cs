@@ -1,3 +1,8 @@
+using Microsoft.EntityFrameworkCore;
+using MVC002.Context;
+using MVC002.Repositories.Classes;
+using MVC002.Repositories.Interfaces;
+
 namespace MVC002
 {
     public class Program
@@ -8,7 +13,12 @@ namespace MVC002
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
-
+            builder.Services.AddScoped<IPlanRepo, PlanRepo>();
+            builder.Services.AddScoped<IMembershipRepo, MembershipRepo>();
+            builder.Services.AddDbContext<GymDbContext>(option => 
+            {
+                option.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
