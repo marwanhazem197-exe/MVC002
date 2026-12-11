@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using MVC002.Context;
 using MVC002.Repositories.Classes;
 using MVC002.Repositories.Interfaces;
+using MVC002.Services.Classes;
+using MVC002.Services.Interfaces;
 
 namespace MVC002
 {
@@ -15,6 +17,9 @@ namespace MVC002
             builder.Services.AddControllersWithViews();
             builder.Services.AddScoped<IPlanRepo, PlanRepo>();
             builder.Services.AddScoped<IMembershipRepo, MembershipRepo>();
+            builder.Services.AddScoped<IPlanService, PlanServices>();
+            builder.Services.AddScoped<IMemberInterface , MemberRepo>();
+            builder.Services.AddScoped<IMemberServiceInterface,MemberService>();
             builder.Services.AddDbContext<GymDbContext>(option => 
             {
                 option.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));

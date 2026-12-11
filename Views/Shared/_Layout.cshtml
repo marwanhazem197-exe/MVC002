@@ -64,11 +64,9 @@
                 <div class="crumbs">
                     <a asp-action="Index" asp-controller="Home"><i class="bi bi-house-door"></i></a>
                     <span class="sep">/</span>
-                    <!-- BACKEND: Current page name -->
                     <span class="here">@ViewData["Title"]</span>
                 </div>
                 <div class="topbar-right">
-                    <!-- BACKEND: Today's date With Format dddd, d MMM yyyy -->
                     <span class="date-chip"><i class="bi bi-calendar3"></i> @DateTime.Now.ToString("dddd, d MMM yyyy")</span>
                 </div>
             </header>
@@ -90,7 +88,7 @@
         </div>
     </footer>
     <script src="~/js/site.js"></script>
-
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

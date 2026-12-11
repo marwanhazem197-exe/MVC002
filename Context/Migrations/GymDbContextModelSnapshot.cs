@@ -58,7 +58,6 @@ namespace MVC002.Context.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Photo")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("UpdateDate")
